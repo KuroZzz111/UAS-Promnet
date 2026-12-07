@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Sistem Perpustakaan Terpadu</title>
+  <title>TaskList Admin</title>
 
   <!-- SEO Optimization -->
-  <meta name="description" content="Admin Sistem Perpustakaan Terpadu">
-  <meta name="author" content="Admin SiPerdu">
+  <meta name="description" content="TaskList Admin Dashboard">
+  <meta name="author" content="Admin TaskList">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{asset ('assetsAdmin/images/favicon.ico')}}">
@@ -136,26 +136,21 @@
           <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
             aria-expanded="false" id="profile-dropdown">
             <img src="{{ asset('assetsAdmin/images/avatar.png') }}" alt="Profile Image" class="navbar-profile-img">
-            <span class="navbar-profile-name d-none d-md-inline">{{ Auth::user()->name }}</span>
+            <span class="navbar-profile-name d-none d-md-inline">Administrator</span>
             <i class="bi bi-chevron-down navbar-profile-caret"></i>
           </button>
-                  <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
-          <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li>
-          <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person"></i> Profil Saya</a></li>
-          <li><a class="dropdown-item" href="{{ route('user.beranda') }}"><i class="bi bi-house"></i> Lihat Website</a></li>
-          <li>
-            <hr class="dropdown-divider">
-          </li>
-          <li>
-            <form action="{{ route('logout') }}" method="POST">
-              @csrf
-              <a class="dropdown-item text-danger" href="{{ route('logout') }}"
-                onclick="event.preventDefault(); this.closest('form').submit();">
-                <i class="bi bi-box-arrow-right"></i> Logout
-              </a>
-            </form>
-          </li>
-        </ul>
+                 <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile"
+    aria-labelledby="profile-dropdown">
+
+    <li class="dropdown-header">Halo, Administrator</li>
+
+    <li>
+        <a class="dropdown-item" href="{{ route('user.beranda') }}">
+            <i class="bi bi-house"></i> Lihat Website
+        </a>
+    </li>
+
+</ul>
 
         </div>
       </div>
@@ -172,8 +167,8 @@
     <!-- END: Page Header Banner -->
 
     <!-- START: Blank Page Content Area -->
-    <div class="card p-4 border-light shadow-sm text-center">
-      @yield('content')
+    <div class="container-fluid p-4">
+    @yield('content')
     </div>
     <!-- END: Blank Page Content Area -->
 

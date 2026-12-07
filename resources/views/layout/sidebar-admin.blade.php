@@ -6,7 +6,7 @@
     <!-- Brand Logo / Identity -->
     <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
       <i class="bi bi-asterisk"></i>
-      <span>Admin SiPerdu</span>
+      <span>Admin TaskList</span>
     </a>
 
     <!-- Navigation Menu -->
@@ -27,9 +27,9 @@
         <!-- data tugas -->
         <ul class="sidebar-menu-list">
           <li class="sidebar-menu-item">
-            <a href="{{ route('admin.tugas.index') }}"
-              class="sidebar-menu-link {{ request()->routeIs('admin.tugas.*') ? 'active' : '' }}"
-              id="menu-tugas" title="Data Tugas">
+            <a href="{{ route('admin.data-tugas') }}"
+                class="sidebar-menu-link {{ request()->routeIs('admin.data-tugas') ? 'active' : '' }}"
+                id="menu-tugas" title="Data Tugas">
                 <i class="bi bi-book"></i>
                 <span>Data Tugas</span>
             </a>
@@ -39,18 +39,24 @@
       </div>
     </div>
 
-    <!-- Sidebar Profile Card (Dynamic Footer) -->
-    <div class="sidebar-profile">
-      <img src="{{ asset('assetsAdmin/images/avatar.png') }}" alt="Administrator" class="sidebar-profile-img"
-        onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
-      <<div class="sidebar-profile-info">
-  <div class="sidebar-profile-name">{{ Auth::user()->name }}</div>
-  <div class="sidebar-profile-email">{{ Auth::user()->email }}</div>
+    
+<!-- Sidebar Profile Card -->
+<div class="sidebar-profile">
+    <img src="{{ asset('assetsAdmin/images/avatar.png') }}"
+         alt="Administrator"
+         class="sidebar-profile-img">
+
+    <div class="sidebar-profile-info">
+        <div class="sidebar-profile-name">
+            Administrator
+        </div>
+
+        <div class="sidebar-profile-email">
+            TaskList Admin
+        </div>
+    </div>
 </div>
 
-      </div>
-    </div>
-  </div>
   <!-- ==========================================
          END: Sidebar Component
          ========================================== -->

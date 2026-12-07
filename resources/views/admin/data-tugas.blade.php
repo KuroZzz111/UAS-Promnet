@@ -8,7 +8,7 @@
  
   <div class="d-flex justify-content-end mb-3">
     <a href="{{ route('admin.buku.create') }}" class="btn-custom btn-custom-primary">
-      <i class="bi bi-plus-lg"></i> Tambah Buku
+      <i class="bi bi-plus-lg"></i> Tambah Tugas
     </a>
   </div>
  
@@ -18,11 +18,7 @@
         <thead>
           <tr>
             <th>No</th>
-            <th>Judul</th>
-            <th>Penulis</th>
-            <th>Kategori</th>
             <th>Tahun</th>
-            <th>Stok</th>
             <th>Status</th>
             <th class="text-center">Aksi</th>
           </tr>
