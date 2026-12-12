@@ -1,62 +1,24 @@
-  <!-- ==========================================
-         START: Sidebar Component
-         Highly polished, dark-green sticky navigation
-         ========================================== -->
-  <div class="sidebar-wrapper" id="sidebar">
-    <!-- Brand Logo / Identity -->
-    <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
-      <i class="bi bi-asterisk"></i>
-      <span>Admin TaskList</span>
-    </a>
+<div id="layoutSidenav_nav">
+    <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+        <div class="sb-sidenav-menu">
+            <div class="nav">
+                <div class="sb-sidenav-menu-heading">Utama</div>
+                <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    Dashboard
+                </a>
 
-    <!-- Navigation Menu -->
-    <div class="flex-grow-1 overflow-y-auto">
-      <!-- Group: Menu -->
-      <div class="sidebar-menu-section">
-        <div class="sidebar-menu-title">Menu</div>
-        <!-- dashboard -->
-        <ul class="sidebar-menu-list">
-          <li class="sidebar-menu-item">
-            <a href="{{ route('admin.dashboard') }}" class="sidebar-menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" id="menu-overview" title="Overview">
-              <i class="bi bi-grid-fill"></i>
-              <span>Dashboard</span>
-            </a>
-          </li>
-        </ul>
-
-        <!-- data tugas -->
-        <ul class="sidebar-menu-list">
-          <li class="sidebar-menu-item">
-            <a href="{{ route('admin.data-tugas') }}"
-                class="sidebar-menu-link {{ request()->routeIs('admin.data-tugas') ? 'active' : '' }}"
-                id="menu-tugas" title="Data Tugas">
-                <i class="bi bi-book"></i>
-                <span>Data Tugas</span>
-            </a>
-          </li>
-        </ul>
-
-      </div>
-    </div>
-
-    
-<!-- Sidebar Profile Card -->
-<div class="sidebar-profile">
-    <img src="{{ asset('assetsAdmin/images/avatar.png') }}"
-         alt="Administrator"
-         class="sidebar-profile-img">
-
-    <div class="sidebar-profile-info">
-        <div class="sidebar-profile-name">
-            Administrator
+                <div class="sb-sidenav-menu-heading">Master Data</div>
+                <a class="nav-link {{ request()->routeIs('admin.tugas.*') ? 'active' : '' }}" href="{{ route('admin.tugas.index') }}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-tasks"></i></div>
+                    Data Tugas
+                </a>
+            </div>
         </div>
-
-        <div class="sidebar-profile-email">
-            TaskList Admin
+        <div class="sb-sidenav-footer">
+            <div class="small">Login sebagai:</div>
+            Admin Tasklist
         </div>
-    </div>
+    </nav>
 </div>
 
-  <!-- ==========================================
-         END: Sidebar Component
-         ========================================== -->

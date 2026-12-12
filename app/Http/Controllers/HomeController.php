@@ -1,16 +1,21 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Tugas;
 
-class HomeController extends Controller 
+class HomeController extends Controller
 {
     public function beranda()
     {
         return view('user.home');
     }
+
     public function katalogTugas()
     {
-        return view('user.tugas.katalog');
+        // Tugas terbaru tampil paling atas
+        $tugas = Tugas::with('kategori')->latest()->get();
+
+        return view('user.tugas.katalog', compact('tugas'));
     }
 }
